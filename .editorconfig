@@ -1,0 +1,22 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+[*.{kt,kts}]
+# The official Kotlin coding conventions (kotlinlang.org/docs/coding-conventions.html).
+ktlint_code_style = intellij_idea
+max_line_length = 120
+# Composable functions are named like types, as Compose recommends.
+ktlint_function_naming_ignore_when_annotated_with = Composable
+
+[*.{json,yml,yaml,xml,plist,xcconfig}]
+indent_size = 2
+
+# Generated sources (Compose resource accessors) are not ours to format.
+[**/build/**]
+ktlint_standard = disabled

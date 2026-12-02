@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every visible string of the app. The printed pages' words are in shared/…/workbook/WorkbookLanguage.kt. -->
+<resources>
+    <string name="app_title">My first workbook</string>
+    <string name="app_intro">A printable workbook with your child's photo and name: 8 A4 pages of activities made for their age.</string>
+    <string name="app_privacy">The photo and the name never leave your device.</string>
+    <string name="app_footer">Fonts: Titan One and Arimo (SIL Open Font License 1.1).</string>
+    <string name="load_failed">The app could not load. Please start it again.</string>
+
+    <string name="step_age">Style &amp; age</string>
+    <string name="step_photo">Photo</string>
+    <string name="step_name">Name</string>
+    <string name="step_preview">Preview</string>
+
+    <string name="age_option">%1$s years</string>
+    <string name="age_hint">Each age gets its own activities: coloring and a first letter at 2–3; tracing, shapes and counting at 3–4; writing the name, sums and a maze at 5–6.</string>
+    <string name="language_hint_english">Printed pages in English. Names with diacritics (e.g. Łukasz, René, Zoë) are supported.</string>
+    <string name="language_hint_croatian">Printed pages in Croatian, counting LJ, NJ and DŽ as single letters.</string>
+    <string name="theme_label">Color theme</string>
+
+    <string name="photo_hint_pick">Choose a photo where your child's face is clearly visible.</string>
+    <string name="photo_pick">Choose a photo</string>
+    <string name="photo_take">Take a photo</string>
+    <string name="photo_sample">Try with a sample photo</string>
+    <string name="photo_change">Change photo</string>
+    <string name="photo_opening">Opening the photo…</string>
+    <string name="photo_hint_crop">Drag and zoom the photo so the face fills the shape.</string>
+    <string name="photo_too_small">This photo is too small to print sharply and may look blurry on the cover. You can continue or choose a larger photo.</string>
+    <string name="photo_error">This image can't be opened. Please try another one.</string>
+    <string name="crop_area">Photo cropping area</string>
+    <string name="crop_zoom">Zoom</string>
+
+    <string name="name_label">Child's name</string>
+    <string name="name_placeholder">e.g. Luka</string>
+    <string name="name_help">Up to %1$d letters. Printed in capitals in the workbook.</string>
+    <string name="name_bad_character">The character “%1$s” can't be printed. Use only letters, spaces or hyphens.</string>
+    <string name="name_too_long">The name can be at most %1$d letters when printed in capitals.</string>
+    <string name="name_small">A long name will be printed smaller on some pages.</string>
+
+    <string name="preview_page">Page %1$d of %2$d</string>
+    <string name="preview_pages_range">Pages %1$d–%2$d of %3$d</string>
+    <string name="preview_previous">Previous page</string>
+    <string name="preview_next">Next page</string>
+    <string name="preview_shuffle_puzzles">New maze &amp; sums</string>
+
+    <string name="pdf_missing_photo_and_name">Add a photo and a name to download the workbook.</string>
+    <string name="pdf_missing_photo">Add a photo to download the workbook.</string>
+    <string name="pdf_missing_name">Add a name to download the workbook.</string>
+    <string name="pdf_fix_name">Fix the name to download the workbook.</string>
+    <string name="pdf_building">Preparing the PDF…</string>
+    <string name="pdf_ready">The PDF is ready. Print it on A4 at actual size (100%).</string>
+    <string name="pdf_failed">The PDF could not be made.</string>
+    <string name="pdf_download">Download</string>
+    <string name="pdf_share">Share / Save</string>
+    <string name="pdf_retry">Try again</string>
+</resources>
