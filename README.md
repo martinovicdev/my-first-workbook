@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/8a111438-bf5e-48f3-b603-c9fda2a0de6f
+
 # My first workbook
 
 A parent picks their child's age, adds a photo of the child's face and the child's name, and gets a personalized 8-page A4 activity workbook as a PDF, ready to print. There are three age groups, each with its own activities:
