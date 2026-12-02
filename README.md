@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/8a111438-bf5e-48f3-b603-c9fda2a0de6f
-
 # My first workbook
 
 A parent picks their child's age, adds a photo of the child's face and the child's name, and gets a personalized 8-page A4 activity workbook as a PDF, ready to print. There are three age groups, each with its own activities:
@@ -14,7 +10,9 @@ The printed workbook supports **English and Croatian**: English treats each char
 
 Everything happens on the device. The photo and the name are never uploaded anywhere: there is no server, not even for the web version.
 
-It runs on **Android, iOS, desktop (Windows, macOS, Linux) and the web (Kotlin/Wasm)** from one Kotlin Multiplatform codebase with a Compose Multiplatform UI.
+It runs on **Android, iOS, desktop (Windows, macOS, Linux) and the web (Kotlin/Wasm with a Kotlin/JS fallback for Safari/WebKit)** from one Kotlin Multiplatform codebase with a Compose Multiplatform UI.
+
+https://github.com/user-attachments/assets/8a111438-bf5e-48f3-b603-c9fda2a0de6f
 
 ![The web version for ages 3–4 in the Forest theme: the sample photo under the egg-shaped crop frame, the name "Benjamin", and pages 3 and 4 of the preview, "Trace the lines" and "Trace my letter"](docs/web-preview.jpg)
 
@@ -47,7 +45,7 @@ In the app, click **Try with a sample photo**, change the name, and click **Down
 
 ## What is shared
 
-Almost everything: about 4,435 of the app's 4,850 lines of Kotlin (91%) are common code, the same on all four platforms. The whole path from a photo and a name to the bytes of the PDF is common Kotlin:
+Almost everything: about 4,435 of the app's 4,930 lines of Kotlin (90%) are common code, the same on all four platforms. The whole path from a photo and a name to the bytes of the PDF is common Kotlin:
 
 | Piece                        | Where                                       | Notes                                                                                                                                                                                                                                               |
 | ---------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -60,7 +58,7 @@ Almost everything: about 4,435 of the app's 4,850 lines of Kotlin (91%) are comm
 | PDF writer                   | `shared/…/pdf/`                             | Writes PDF 1.4 objects and an xref table. Includes a zlib/deflate compressor (LZ77 with fixed Huffman codes). The crop is stored once as a JPEG (DCTDecode) and reused in every photo slot.                                                         |
 | UI, state, cropper, preview  | `composeApp/src/commonMain`                 | One Compose screen. The preview canvas draws exactly the same marks the PDF writer writes.                                                                                                                                                          |
 
-What stays per platform (`expect`/`actual`, about 415 lines of Kotlin in total, plus 29 lines of Swift in the Xcode project):
+What stays per platform (`expect`/`actual`, about 495 lines of Kotlin in total, plus 29 lines of Swift in the Xcode project):
 
 |                  | Android                     | iOS                       | Desktop (JVM)          | Web (Wasm)                     |
 | ---------------- | --------------------------- | ------------------------- | ---------------------- | ------------------------------ |
@@ -78,7 +76,7 @@ Skia-based targets share code through a custom `skikoMain` source set, and Andro
 - **JDK 17 or newer**, e.g. JDK 21. The Gradle wrapper downloads Gradle itself.
 - **Android:** the Android SDK with platform 37, e.g. through Android Studio. Put its path in `local.properties` as `sdk.dir=…`; Android Studio does this for you.
 - **iOS:** a Mac with Xcode 16 or newer.
-- **Web:** any current browser with WebAssembly GC: Chrome or Edge 119+, Firefox 120+, Safari 18.2+.
+- **Web:** any modern browser. Chrome, Edge and desktop Firefox run the Kotlin/Wasm build; Safari/WebKit (macOS and iOS) and older browsers automatically fall back to the Kotlin/JS build.
 
 ## Run it
 
@@ -96,7 +94,9 @@ To build an installer for the current OS (MSI, DMG or DEB), run `./gradlew :comp
 ./gradlew :composeApp:wasmJsBrowserDevelopmentRun
 ```
 
-This opens the app at http://localhost:8080. For a static production build, run `./gradlew :composeApp:wasmJsBrowserDistribution`. It writes `composeApp/build/dist/wasmJs/productionExecutable/`, which any static file server can host. The GitHub workflow publishes this build to GitHub Pages on every push to `main`, and pushing a version tag such as `v1.0.0` makes it attach the APK and the three installers to a GitHub release.
+(Or `./gradlew :composeApp:jsBrowserDevelopmentRun` to test the Kotlin/JS build used on Safari/WebKit.)
+
+This opens the app at http://localhost:8080. For a combined static production build (both Wasm and JS), run `./gradlew :composeApp:webDistribution`. It writes `composeApp/build/dist/web/`, which any static file server can host. The GitHub workflow publishes this build to GitHub Pages on every push to `main`, and pushing a version tag such as `v1.0.0` makes it attach the APK and the three installers to a GitHub release.
 
 ### Android
 
@@ -158,7 +158,8 @@ composeApp/      Compose Multiplatform UI for every target, plus the desktop and
   src/commonMain/       screen, state, cropper, page canvas, photo processing, strings, fonts
   src/skikoMain/        Skia image encoding (desktop, iOS, web)
   src/mobileMain/       camera, save and share (Android, iOS)
-  src/{android,ios,jvm,wasmJs}Main/   the small platform pieces
+  src/webMain/          shared web entry point, HTML, CSS and icons (Wasm + JS)
+  src/{android,ios,jvm,wasmJs,js}Main/   the small platform pieces
 androidApp/      Android application module (MainActivity)
 iosApp/          Xcode project hosting the shared UI
 GLOSSARY.md      The words used in code and docs (template, age group, slot, crop, name…)
@@ -176,7 +177,7 @@ The preview and the PDF read the same data, so the preview cannot show something
 
 ## Credits and licenses
 
-- Code: MIT, see [LICENSE](LICENSE). Bundled asset and dependency notices are in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+- Code: MIT, see [LICENSE](LICENSE). Bundled asset and dependency notices are in [docs/third-party-licenses.md](docs/third-party-licenses.md).
 - Fonts: [Titan One](https://fonts.google.com/specimen/Titan+One) by Rodrigo Fuenzalida and [Arimo](https://fonts.google.com/specimen/Arimo) by The Arimo Project Authors, both under the SIL Open Font License 1.1. Their license texts are in `composeApp/src/commonMain/composeResources/files/`.
 - [FileKit](https://github.com/vinceglb/FileKit) (Apache 2.0) for the file picker, save dialog, camera and share sheet.
 - The Xcode project is adapted from JetBrains' [compose-multiplatform-template](https://github.com/JetBrains/compose-multiplatform-template) (Apache 2.0).

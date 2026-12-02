@@ -32,7 +32,16 @@ kotlin {
     wasmJs {
         browser {
             commonWebpackConfig {
-                outputFileName = "composeApp.js"
+                outputFileName = "composeApp-wasm.js"
+            }
+        }
+        binaries.executable()
+    }
+
+    js {
+        browser {
+            commonWebpackConfig {
+                outputFileName = "composeApp-js.js"
             }
         }
         binaries.executable()
@@ -46,6 +55,7 @@ kotlin {
             group("skiko") {
                 withJvm()
                 withWasmJs()
+                withJs()
                 group("ios") { withIos() }
             }
             group("mobile") {
@@ -109,4 +119,14 @@ compose.desktop {
             }
         }
     }
+}
+
+// Combines the Kotlin/Wasm and Kotlin/JS browser builds into one static directory so index.html
+// serves Wasm on Chrome/Firefox and falls back to JS on Safari/WebKit and older browsers.
+tasks.register<Sync>("webDistribution") {
+    dependsOn("jsBrowserDistribution", "wasmJsBrowserDistribution")
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    from(layout.buildDirectory.dir("dist/js/productionExecutable"))
+    from(layout.buildDirectory.dir("dist/wasmJs/productionExecutable"))
+    into(layout.buildDirectory.dir("dist/web"))
 }

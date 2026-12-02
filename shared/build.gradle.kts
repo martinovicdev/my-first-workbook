@@ -24,6 +24,11 @@ kotlin {
         nodejs()
     }
 
+    js {
+        browser()
+        nodejs()
+    }
+
     sourceSets {
         commonTest.dependencies {
             implementation(libs.kotlin.test)

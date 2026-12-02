@@ -1,6 +1,6 @@
 # Third-Party Licenses
 
-The code in this repository is licensed under the MIT License (see [LICENSE](LICENSE)).
+The code in this repository is licensed under the MIT License (see [LICENSE](../LICENSE)).
 The following bundled assets and dependencies are distributed under their own licenses:
 
 - **Titan One** (`composeApp/src/commonMain/composeResources/font/titan_one.ttf`)

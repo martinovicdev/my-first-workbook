@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A printable workbook with your child's photo and name. The photo and the name never leave your device.">
+    <meta property="og:title" content="My first workbook">
+    <meta property="og:description" content="Create a personalized 8-page printable A4 activity workbook with your child's photo and name — 100% on your device.">
+    <meta property="og:type" content="website">
+    <title>My first workbook</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link type="text/css" rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="loading" aria-live="polite">
+        <p class="loading-title">My first workbook</p>
+        <p class="loading-hint">Loading app…</p>
+    </div>
+    <noscript>
+        <div id="loading">
+            <p class="loading-title">My first workbook</p>
+            <p class="loading-hint">JavaScript is required to run the web version.</p>
+        </div>
+    </noscript>
+    <script>
+        (function () {
+            function supportsWasmGc() {
+                try {
+                    if (typeof WebAssembly !== "object" || typeof WebAssembly.validate !== "function") {
+                        return false;
+                    }
+                    // Minimal WasmGC module defining an empty struct type.
+                    return WebAssembly.validate(
+                        new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0])
+                    );
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            var ua = navigator.userAgent || "";
+            // Route WebKit (macOS Safari and all iOS/iPadOS browsers) to the Kotlin/JS build to
+            // avoid WebKit's WasmGC rendering bugs while keeping Kotlin/Wasm on Chrome/Firefox/Edge.
+            var isWebKit = /iPhone|iPad|iPod/i.test(ua) ||
+                (/AppleWebKit/i.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/i.test(ua));
+            var preferWasm = !isWebKit && supportsWasmGc();
+            var primary = preferWasm ? "composeApp-wasm.js" : "composeApp-js.js";
+            var fallback = preferWasm ? "composeApp-js.js" : "composeApp-wasm.js";
+
+            function loadScript(src, onFail) {
+                var s = document.createElement("script");
+                s.type = "application/javascript";
+                s.src = src;
+                if (onFail) s.onerror = onFail;
+                document.body.appendChild(s);
+            }
+
+            loadScript(primary, function () {
+                loadScript(fallback);
+            });
+        })();
+    </script>
+</body>
+</html>

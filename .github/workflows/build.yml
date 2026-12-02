@@ -27,11 +27,11 @@ jobs:
       - name: Check Kotlin coding conventions
         run: ./gradlew ktlintCheck
 
-      - name: Run shared (JVM, Wasm/Node) and desktop tests
-        run: ./gradlew :shared:jvmTest :shared:wasmJsNodeTest :composeApp:jvmTest
+      - name: Run shared (JVM, Wasm/Node, JS/Node) and desktop tests
+        run: ./gradlew :shared:jvmTest :shared:wasmJsNodeTest :shared:jsNodeTest :composeApp:jvmTest
 
-      - name: Build Android APK and Web (Kotlin/Wasm) distribution
-        run: ./gradlew :androidApp:assembleDebug :composeApp:wasmJsBrowserDistribution
+      - name: Build Android APK and Web (Kotlin/Wasm + Kotlin/JS) distribution
+        run: ./gradlew :androidApp:assembleDebug :composeApp:webDistribution
 
       - name: Install Linux packaging tools
         run: sudo apt-get update && sudo apt-get install -y fakeroot
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: web-wasm
-          path: composeApp/build/dist/wasmJs/productionExecutable/
+          path: composeApp/build/dist/web/
       - uses: actions/upload-artifact@v7
         with:
           name: linux-deb
@@ -131,6 +131,7 @@ jobs:
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           gh release create "${GITHUB_REF_NAME}" \
             --title "My first workbook ${GITHUB_REF_NAME}" \
